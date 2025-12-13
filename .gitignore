@@ -1,0 +1,59 @@
+# Object files
+*.o
+*.ko
+*.obj
+*.elf
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# IDE specific
+.idea/
+.vscode/
+*.uvoptx
+*.uvprojx
+*.uvguix
+*.scvd
+*.jscope
+*.launch
+*.settings/
+*.cproject
+*.project
+*.mxproject
+*.ip
+*.ioc
+
+# Build folders
+Debug/
+Release/
+build/
+bin/
+obj/
+
+# Temporary files
+*.bak
+*.tmp
+*~
