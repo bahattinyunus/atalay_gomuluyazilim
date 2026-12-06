@@ -8,6 +8,10 @@
 #ifndef LORA_H_
 #define LORA_H_
 
+#include <stdint.h>
+#include <stddef.h>
+#include "stm32f4xx_hal.h"
+
 typedef enum {
   RET_SUCCESS = 0,
   RET_ERROR_UNKNOWN,	/* something shouldn't happened */
@@ -139,5 +143,35 @@ struct MVerstruct {
 #define DEVICE_A_ADDR_L 0x01
 #define DEVICE_B_ADDR_H 0x05
 #define DEVICE_B_ADDR_L 0x02
+
+/**
+ * @brief STM32 HAL E32-TTL-100 LoRa transceiver handle.
+ */
+typedef struct {
+  UART_HandleTypeDef *huart;
+  GPIO_TypeDef *m0_port;
+  uint16_t m0_pin;
+  GPIO_TypeDef *m1_port;
+  uint16_t m1_pin;
+  GPIO_TypeDef *aux_port;
+  uint16_t aux_pin;
+  enum MODE_TYPE current_mode;
+} LoRa_E32_Handle;
+
+RET_STATUS LoRa_E32_Init(LoRa_E32_Handle *dev,
+                         UART_HandleTypeDef *huart,
+                         GPIO_TypeDef *m0_port, uint16_t m0_pin,
+                         GPIO_TypeDef *m1_port, uint16_t m1_pin,
+                         GPIO_TypeDef *aux_port, uint16_t aux_pin);
+RET_STATUS LoRa_E32_WaitAuxHigh(LoRa_E32_Handle *dev, uint32_t timeout_ms);
+RET_STATUS LoRa_E32_SwitchMode(LoRa_E32_Handle *dev, enum MODE_TYPE mode);
+RET_STATUS LoRa_E32_ReadConfig(LoRa_E32_Handle *dev, struct CFGstruct *cfg);
+RET_STATUS LoRa_E32_WriteConfig(LoRa_E32_Handle *dev, const struct CFGstruct *cfg, uint8_t save_on_power_down);
+RET_STATUS LoRa_E32_ReadVersion(LoRa_E32_Handle *dev, struct MVerstruct *ver);
+RET_STATUS LoRa_E32_Reset(LoRa_E32_Handle *dev);
+RET_STATUS LoRa_E32_SendTransparent(LoRa_E32_Handle *dev, const uint8_t *data, size_t len, uint32_t timeout_ms);
+RET_STATUS LoRa_E32_SendFixed(LoRa_E32_Handle *dev, uint8_t addr_h, uint8_t addr_l, uint8_t chan,
+                              const uint8_t *data, size_t len, uint32_t timeout_ms);
+RET_STATUS LoRa_E32_Receive(LoRa_E32_Handle *dev, uint8_t *buf, size_t len, uint32_t timeout_ms);
 
 #endif /* LORA_H_ */

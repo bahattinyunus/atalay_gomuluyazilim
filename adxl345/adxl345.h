@@ -11,9 +11,10 @@ extern  I2C_HandleTypeDef hi2c1;
 #define ADXL345_ADDRESS 0xA6    	//ALT ADDRESS is GND, 7 bit address is 0x53, 8 bit address 0x53<<1 = 0xA6
 
 #define DEVID_ID			0x00
+#define ADXL345_DEVID_VAL	0xE5
 #define THRESH_TAP			0x1D
 #define OFSX 			    0x1E
-#define OFSY 				0x0F
+#define OFSY 				0x1F
 #define OFSZ 				0x20
 #define DUR 				0x21
 #define Latent 				0x22

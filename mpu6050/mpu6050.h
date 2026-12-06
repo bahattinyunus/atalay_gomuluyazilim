@@ -67,6 +67,7 @@ extern int16_t RAWaccelZ;
 
 extern float Ax, Ay, Az;
 extern float Gx, Gy, Gz;
+extern float Temperature;
 
 void MPU6050_ScanAdress(void);
 void MPU6050_Init(void);
@@ -76,5 +77,6 @@ void MPU6050_GyroScale(fs_sel scale);
 void MPU6050_AccelScale(afs_sel scale);
 void MPU6050_GyroRead(void);
 void MPU6050_AccelRead(void);
+float MPU6050_TempRead(void);
 
 #endif /* MPU6050_H_ */

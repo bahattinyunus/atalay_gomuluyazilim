@@ -26,9 +26,9 @@ Aşağıdaki sensör ve bileşenler için C kütüphaneleri mevcuttur:
 | **LwGPS** | Hafif Ağırlıklı GPS Parser |
 | **Keypad** | Matris Keypad Sürücüsü |
 | **LCD** | Karakter LCD Sürücüsü |
-| **LoRa** | Uzun Mesafe Kablosuz Haberleşme (SX127x vb.) |
+| **LoRa** | E32-TTL-100 Uzun Mesafe Kablosuz Haberleşme Sürücüsü (UART + M0/M1/AUX) |
 | **Membran** | Membran Tuş Takımı |
-| **MPU6050** | 6 Eksen İvmeölçer ve Jiroskop |
+| **MPU6050** | 6 Eksen İvmeölçer, Jiroskop ve Sıcaklık Sensörü (Dinamik Ölçekleme) |
 | **MS5611** | Yüksek Hassasiyetli Basınç Sensörü |
 | **NRF24** | 2.4GHz Kablosuz Haberleşme Modülü |
 | **SSD1306** | OLED Ekran Sürücüsü (I2C/SPI) |
