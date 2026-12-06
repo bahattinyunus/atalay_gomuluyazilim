@@ -60,3 +60,7 @@ Bu proje **MIT Lisansı** altında lisanslanmıştır. Daha fazla bilgi için `L
 
 ---
 *Bu kütüphane geliştiricilere yardımcı olmak amacıyla açık kaynak olarak paylaşılmıştır.*
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
